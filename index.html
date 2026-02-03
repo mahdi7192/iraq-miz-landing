@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Miz | Digital Ordering for Iraq's Best Restaurants & Cafés</title>
-    <!-- Google Fonts: Quicksand (Rounded) and Almarai (Modern/Clean Arabic) -->
+    <title>MIZ | Elite Hospitality Operating System</title>
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
-            --brand-primary: #0d9488; /* Sophisticated Teal/Emerald */
+            --brand-primary: #0d9488; /* Emerald */
             --brand-secondary: #0f766e;
             --brand-bg: #f8fafc; 
             --brand-surface: #ffffff;
             --brand-text: #0f172a;
-            --brand-accent: #b45309; /* Deep Amber/Gold */
+            --brand-accent: #b45309; /* Gold */
         }
 
         body {
@@ -28,6 +28,25 @@
 
         .rounded-miz { border-radius: 40px; }
         .btn-rounded { border-radius: 100px; }
+
+        /* Floating WhatsApp for Mobile */
+        .wa-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .wa-float:hover { transform: scale(1.1); }
 
         .miz-card {
             background-color: var(--brand-surface);
@@ -42,6 +61,22 @@
             box-shadow: 0 20px 25px -5px rgba(13, 148, 136, 0.1);
         }
 
+        .pricing-card {
+            background-color: var(--brand-surface);
+            border-radius: 40px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--brand-primary);
+            box-shadow: 0 20px 40px -10px rgba(13, 148, 136, 0.2);
+            z-index: 10;
+        }
+
         .btn-primary {
             background-color: var(--brand-primary);
             color: white;
@@ -49,6 +84,7 @@
             font-weight: 700;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
             transition: all 0.2s;
         }
@@ -58,283 +94,297 @@
             transform: scale(1.02);
         }
 
+        .btn-outline {
+            border: 2px solid var(--brand-primary);
+            color: var(--brand-primary);
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-weight: 700;
+            transition: all 0.2s;
+        }
+
         .type-tag {
             background: white;
-            padding: 8px 20px;
+            padding: 6px 16px;
             border-radius: 100px;
             font-weight: 700;
             color: var(--brand-primary);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.03);
-            border: 1px solid #cbd5e1;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
             display: inline-block;
-            margin: 4px;
+            margin: 2px;
+            font-size: 0.85rem;
         }
+
+        /* Toggle Switch */
+        .switch { position: relative; display: inline-block; width: 60px; height: 34px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--brand-primary); }
+        input:checked + .slider:before { transform: translateX(26px); }
 
         /* Language Fade */
         [data-i18n] { transition: opacity 0.2s ease-in-out; }
         .fade-out { opacity: 0; }
-
-        /* Custom Scroll Adjustment */
         section { scroll-margin-top: 80px; }
+
+        .check-icon { color: var(--brand-primary); font-weight: bold; flex-shrink: 0; margin-top: 3px; }
     </style>
 </head>
 <body>
+
+    <!-- Floating WA -->
+    <a href="https://wa.me/989358185552" class="wa-float md:hidden" target="_blank">
+        <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
 
     <!-- Header -->
     <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <div class="text-2xl font-extrabold text-teal-700 flex items-center gap-2">
-                <div class="w-10 h-10 bg-teal-600 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg shadow-teal-100">M</div>
-                Miz <span class="text-slate-400 font-light text-lg">ميز</span>
+                <div class="w-10 h-10 bg-teal-600 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg">M</div>
+                MIZ <span class="text-slate-400 font-light text-lg">ميز</span>
             </div>
-            <div class="hidden md:flex items-center gap-10">
-                <a href="#platform" class="font-bold text-slate-700 hover:text-teal-700" data-i18n="nav-platform">The Platform</a>
+            <div class="hidden md:flex items-center gap-8">
                 <a href="#benefits" class="font-bold text-slate-700 hover:text-teal-700" data-i18n="nav-benefits">Benefits</a>
-                <a href="#creative" class="font-bold text-slate-700 hover:text-teal-700" data-i18n="nav-creative">Creative Studio</a>
-                <button onclick="toggleLanguage()" class="px-5 py-2 border-2 border-teal-50 rounded-full text-sm font-bold text-teal-700 hover:bg-teal-50" id="lang-btn">العربية</button>
+                <a href="#pricing" class="font-bold text-slate-700 hover:text-teal-700" data-i18n="nav-pricing">Plans</a>
+                <a href="#creative" class="font-bold text-slate-700 hover:text-teal-700" data-i18n="nav-creative">Studio</a>
+                <button onclick="toggleLanguage()" class="px-5 py-2 border-2 border-teal-50 rounded-full text-sm font-bold text-teal-700" id="lang-btn">العربية</button>
             </div>
-            <a href="#contact" class="btn-primary btn-rounded shadow-lg shadow-teal-50">
-                <span data-i18n="nav-cta">Connect with Us</span>
+            <a href="#contact" class="btn-primary btn-rounded shadow-lg shadow-teal-50 hidden sm:inline-flex">
+                <span data-i18n="nav-cta">Get Started</span>
             </a>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="pt-20 pb-28 px-6 bg-gradient-to-b from-teal-50/50 to-transparent">
-        <div class="max-w-7xl mx-auto text-center">
-            <div class="mb-8 flex flex-wrap justify-center gap-2">
-                <span class="type-tag" data-i18n="tag-1">Restaurants</span>
-                <span class="type-tag" data-i18n="tag-2">Cafés</span>
-                <span class="type-tag" data-i18n="tag-5">Confectionery</span>
-                <span class="type-tag" data-i18n="tag-3">Cloud Kitchens</span>
-                <span class="type-tag" data-i18n="tag-4">Juice Bars</span>
+    <!-- Hero -->
+    <section class="pt-12 pb-20 px-6 bg-gradient-to-b from-teal-50/50 to-transparent">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="text-center lg:text-left rtl:lg:text-right">
+                <div class="mb-6 flex flex-wrap justify-center lg:justify-start gap-1">
+                    <span class="type-tag" data-i18n="tag-1">Restaurants</span>
+                    <span class="type-tag" data-i18n="tag-2">Cafés</span>
+                    <span class="type-tag" data-i18n="tag-5">Confectionery</span>
+                </div>
+                <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight" data-i18n="hero-title">
+                    The Elite Standard of <br><span class="text-teal-700">Iraqi Hospitality.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 mb-10 font-medium max-w-xl mx-auto lg:mx-0" data-i18n="hero-sub">
+                    Upgrade your menu to a high-converting digital storefront. Automate growth and manage your restaurant like a pro.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#pricing" class="btn-primary btn-rounded text-lg px-10 py-4 shadow-xl">
+                        <span data-i18n="hero-cta">View Plans</span>
+                    </a>
+                    <a href="#contact" class="btn-outline text-lg px-10 py-4">
+                        <span data-i18n="cta-demo">Request Demo</span>
+                    </a>
+                </div>
             </div>
             
-            <h1 class="text-5xl md:text-8xl font-extrabold tracking-tight mb-8 leading-[1.1]" data-i18n="hero-title">
-                The Elite Digital Suite for <br><span class="text-teal-700">Iraqi Hospitality.</span>
-            </h1>
-            
-            <p class="text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto mb-12 font-medium leading-relaxed" data-i18n="hero-sub">
-                Miz is an all-in-one ordering platform. We give you a beautiful online menu, handle customer orders for dine-in or delivery, and manage your growth.
-            </p>
-            
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
-                <a href="#contact" class="btn-primary btn-rounded text-xl px-12 py-5 shadow-xl shadow-teal-100">
-                    <span data-i18n="hero-cta">Get Started</span>
-                </a>
-            </div>
-
-            <div class="max-w-4xl mx-auto">
-                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&q=80&w=2070" class="rounded-miz shadow-2xl border-8 border-white" alt="Restaurant Scene">
+            <div class="relative">
+                <div class="rounded-miz overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&q=80&w=1200" 
+                         class="w-full h-auto min-h-[300px] object-cover" 
+                         alt="Dining experience"
+                         onerror="this.src='https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&q=80&w=1200'">
+                </div>
+                <div class="absolute -bottom-6 -right-6 bg-teal-600 text-white p-6 rounded-3xl font-bold shadow-2xl hidden md:block">
+                    <span data-i18n="hero-visual">Visual Excellence.</span>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Platform Section -->
-    <section id="platform" class="py-24 px-6 bg-white">
+    <!-- Advisor CTA -->
+    <section class="py-8 px-6">
+        <div class="max-w-5xl mx-auto bg-white border border-teal-100 rounded-miz p-6 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+            <div class="flex items-center gap-4 text-center md:text-left rtl:md:text-right">
+                <div class="hidden sm:flex w-14 h-14 bg-teal-100 rounded-full items-center justify-center text-2xl">💡</div>
+                <div>
+                    <h4 class="text-xl font-bold" data-i18n="help-title">Confused about the plans?</h4>
+                    <p class="text-slate-500 text-sm" data-i18n="help-sub">Ask our consultants to find the perfect configuration for your business.</p>
+                </div>
+            </div>
+            <a href="https://wa.me/989358185552" class="btn-outline w-full md:w-auto text-center">
+                <span data-i18n="help-btn">Ask a Question</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-24 px-6 bg-teal-50/20">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-6xl font-extrabold mb-6" data-i18n="plat-title">What is Miz?</h2>
-                <p class="text-xl text-slate-500 max-w-2xl mx-auto" data-i18n="plat-sub">We turn your physical menu into a high-converting digital storefront.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Smart Menu -->
-                <div class="miz-card p-10">
-                    <div class="text-5xl mb-6">📱</div>
-                    <h3 class="text-2xl font-bold mb-4" data-i18n="p1-t">Digital Storefront</h3>
-                    <p class="text-slate-600" data-i18n="p1-b">A premium online menu for your customers to browse, see high-quality photos, and select variations easily.</p>
-                </div>
-                <!-- Ordering -->
-                <div class="miz-card p-10 bg-teal-50/30 border-teal-100 border-2">
-                    <div class="text-5xl mb-6">🛒</div>
-                    <h3 class="text-2xl font-bold mb-4" data-i18n="p2-t">Full Ordering Cycle</h3>
-                    <p class="text-slate-600" data-i18n="p2-b">Everything from QR-code ordering at the table to pickup and delivery orders. Direct, fast, and simple.</p>
-                </div>
-                <!-- Loyalty -->
-                <div class="miz-card p-10">
-                    <div class="text-5xl mb-6">🤝</div>
-                    <h3 class="text-2xl font-bold mb-4" data-i18n="p3-t">Loyalty & Support</h3>
-                    <p class="text-slate-600" data-i18n="p3-b">Automated loyalty clubs and local support in Iraq to ensure your business never stops growing.</p>
+            <div class="text-center mb-12">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-6" data-i18n="pr-title">Hospitality Growth Plans</h2>
+                <div class="flex items-center justify-center gap-4 mb-8">
+                    <span class="font-bold text-slate-600" data-i18n="billing-monthly">Monthly</span>
+                    <label class="switch">
+                        <input type="checkbox" id="pricingToggle" onchange="updatePrices()">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="font-bold text-slate-600" data-i18n="billing-yearly">Yearly</span>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Benefits / Operational Section -->
-    <section id="benefits" class="py-24 px-6 bg-teal-900 text-white rounded-[60px] mx-4 my-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-5xl font-extrabold mb-6" data-i18n="ben-title">Why Top Venues Choose Miz</h2>
-                <p class="text-xl opacity-80 max-w-3xl mx-auto" data-i18n="ben-sub">Efficiency is the difference between a busy shop and a profitable one.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <!-- Reduce Workload -->
-                <div class="bg-white/10 p-8 rounded-3xl border border-white/20">
-                    <div class="text-3xl font-bold text-teal-300 mb-2">40%</div>
-                    <h4 class="text-xl font-bold mb-4" data-i18n="ben-1-t">Reduce Workload</h4>
-                    <p class="text-sm opacity-80" data-i18n="ben-1-b">When customers see high-res photos and full item details, your staff spends less time answering questions and more time serving.</p>
-                </div>
-                <!-- Analytics -->
-                <div class="bg-white/10 p-8 rounded-3xl border border-white/20">
-                    <div class="text-3xl mb-2">📊</div>
-                    <h4 class="text-xl font-bold mb-4" data-i18n="ben-2-t">Track Passions</h4>
-                    <p class="text-sm opacity-80" data-i18n="ben-2-b">Understand exactly which products are your "Star Items" and which ones need improvement. Follow your customers' passions with real data.</p>
-                </div>
-                <!-- Localization -->
-                <div class="bg-white/10 p-8 rounded-3xl border border-white/20">
-                    <div class="text-3xl mb-2">🌍</div>
-                    <h4 class="text-xl font-bold mb-4" data-i18n="ben-3-t">Multi-Language</h4>
-                    <p class="text-sm opacity-80" data-i18n="ben-3-b">One menu, infinite reach. Automatically switch between Arabic, Kurdish, English, and more to welcome every guest.</p>
-                </div>
-                <!-- Focus on Chef -->
-                <div class="bg-white/10 p-8 rounded-3xl border border-white/20">
-                    <div class="text-3xl mb-2">👨‍🍳</div>
-                    <h4 class="text-xl font-bold mb-4" data-i18n="ben-4-t">Focus on the Cook</h4>
-                    <p class="text-sm opacity-80" data-i18n="ben-4-b">We sell your products the way you created them. High-quality visuals ensure your culinary work is the hero of the platform.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Creative Studio -->
-    <section id="creative" class="py-24 px-6 bg-slate-50">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-16">
-            <div class="flex-1 order-2 md:order-1">
-                <div class="relative">
-                    <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&q=80&w=1000" class="rounded-miz shadow-2xl" alt="Creative Excellence">
-                    <div class="absolute -bottom-6 -right-6 bg-teal-700 text-white p-6 rounded-2xl font-bold shadow-xl" data-i18n="cr-badge">Creative Team On-Site</div>
-                </div>
-            </div>
-            <div class="flex-1 order-1 md:order-2">
-                <h2 class="text-4xl md:text-5xl font-extrabold mb-6 leading-tight" data-i18n="cr-title">We Don't Just Build Tech. <br>We Create Content.</h2>
-                <p class="text-xl text-slate-600 mb-8" data-i18n="cr-body">A digital menu is only as good as its visuals. Our team provides professional on-site photography and AI-generated marketing assets to make your brand look world-class.</p>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-3 font-bold text-teal-800">
-                        <span class="text-2xl">📸</span> <span data-i18n="cr-li-1">Professional Food Photography Team</span>
-                    </div>
-                    <div class="flex items-center gap-3 font-bold text-teal-800">
-                        <span class="text-2xl">✨</span> <span data-i18n="cr-li-2">AI Image Generation for Banners</span>
-                    </div>
-                    <div class="flex items-center gap-3 font-bold text-teal-800">
-                        <span class="text-2xl">🎨</span> <span data-i18n="cr-li-3">Graphic Design & Branding Support</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6">
-        <div class="max-w-4xl mx-auto bg-teal-700 rounded-[48px] p-12 md:p-20 text-center text-white shadow-2xl shadow-teal-100">
-            <h2 class="text-3xl md:text-5xl font-extrabold mb-8" data-i18n="wa-title">Direct Connection</h2>
-            <p class="text-xl opacity-90 mb-12 font-medium" data-i18n="wa-sub">Message our team in Iraq for a personalized walkthrough of the platform.</p>
             
-            <div class="inline-block bg-white text-teal-700 px-8 py-6 rounded-3xl font-bold text-3xl md:text-5xl mb-12 shadow-inner border-b-4 border-teal-100">
-                +98 936 836 4243
-            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <!-- Plan 1: Digital Menu (FEATURED) -->
+                <div class="pricing-card featured p-8 md:p-10">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-teal-600 text-white px-5 py-1 rounded-full text-xs font-bold uppercase" data-i18n="popular">Most Popular</div>
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-extrabold mb-2" data-i18n="p1-title">Digital Menu</h3>
+                        <div class="flex items-baseline gap-1 mb-4">
+                            <span class="text-4xl font-extrabold text-teal-800">$</span>
+                            <span class="text-5xl font-extrabold text-teal-800" id="p1-price">49</span>
+                            <span class="text-slate-400 font-medium" id="p1-period">/mo</span>
+                        </div>
+                        <p class="text-slate-500 text-sm" data-i18n="p1-desc">Elevate your storefront with premium features.</p>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow text-slate-700 text-sm">
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p1-f1">Branded QR Menu & Mobile Store</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p1-f8">Cart System & Sum Calculation</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p1-f4">Product Variants (Sizes/Extras)</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p1-f9">Discounts & Offers Management</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p1-f6">Multi-Language (AR, EN, KU, FA)</span></li>
+                    </ul>
+                    <a href="#contact" class="btn-primary btn-rounded w-full shadow-lg" data-i18n="cta-select">Select Plan</a>
+                </div>
 
+                <!-- Plan 2: Online Ordering -->
+                <div class="pricing-card p-8 md:p-10">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-extrabold mb-2" data-i18n="p2-title">Online Ordering</h3>
+                        <div class="flex items-baseline gap-1 mb-4">
+                            <span class="text-4xl font-extrabold text-teal-800">$</span>
+                            <span class="text-5xl font-extrabold text-teal-800" id="p2-price">129</span>
+                            <span class="text-slate-400 font-medium" id="p2-period">/mo</span>
+                        </div>
+                        <p class="text-slate-500 text-sm" data-i18n="p2-desc">The operational engine for your kitchen.</p>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow text-slate-600 text-sm">
+                        <li class="flex gap-3 font-bold text-teal-800"><span class="check-icon">✔</span> <span data-i18n="p2-inc">Digital Menu Features Included</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p2-f8">POS Ordering & Ticket Printing</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p2-f9">Detailed Sales History & Reports</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p2-f10">Sales BI Performance Metrics</span></li>
+                        <li class="flex gap-3"><span class="check-icon">✔</span> <span data-i18n="p2-f11">On-site Food Photography</span></li>
+                    </ul>
+                    <a href="#contact" class="btn-primary btn-rounded w-full" data-i18n="cta-select">Select Plan</a>
+                </div>
+
+                <!-- Plan 3: Club & Marketing -->
+                <div class="pricing-card p-8 md:p-10 bg-teal-900 text-white border-none">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-extrabold mb-2 text-teal-300" data-i18n="p3-title">Club & Marketing</h3>
+                        <div class="flex items-baseline gap-1 mb-4">
+                            <span class="text-4xl font-extrabold text-teal-300">$</span>
+                            <span class="text-5xl font-extrabold text-teal-300" id="p3-price">249</span>
+                            <span class="text-teal-200/50 font-medium" id="p3-period">/mo</span>
+                        </div>
+                        <p class="text-teal-100/60 text-sm" data-i18n="p3-desc">Data-driven marketing and loyalty engine.</p>
+                    </div>
+                    <ul class="space-y-4 mb-10 flex-grow text-teal-50 text-sm">
+                        <li class="flex gap-3 font-bold text-teal-300"><span class="check-icon text-teal-300">✔</span> <span data-i18n="p3-inc">Ordering Features Included</span></li>
+                        <li class="flex gap-3"><span class="check-icon text-teal-300">✔</span> <span data-i18n="p3-f5">Advanced Passion BI Tracking</span></li>
+                        <li class="flex gap-3"><span class="check-icon text-teal-300">✔</span> <span data-i18n="p3-f1">CRM & Star Tiers Loyalty</span></li>
+                        <li class="flex gap-3"><span class="check-icon text-teal-300">✔</span> <span data-i18n="p3-f3">Automated Missions & Wallets</span></li>
+                        <li class="flex gap-3"><span class="check-icon text-teal-300">✔</span> <span data-i18n="p3-f6">BOM Costing & Materials Management</span></li>
+                    </ul>
+                    <a href="#contact" class="bg-white text-teal-900 py-4 rounded-full font-bold text-center" data-i18n="cta-select">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Contact -->
+    <section id="contact" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto bg-teal-700 rounded-[40px] p-8 md:p-16 text-center text-white shadow-2xl">
+            <h2 class="text-3xl md:text-5xl font-extrabold mb-8" data-i18n="wa-title">Direct Local Support</h2>
+            <p class="text-lg md:text-xl opacity-90 mb-10" data-i18n="wa-sub">We handle the photography, the domain, and the menu setup for you.</p>
+            <div class="inline-block bg-white text-teal-700 px-6 py-4 md:px-10 md:py-6 rounded-3xl font-bold text-2xl md:text-4xl mb-10 shadow-inner break-words w-full sm:w-auto">
+                +98 935 818 5552
+            </div>
             <div>
-                <a href="https://wa.me/989368364243" class="bg-teal-900/30 hover:bg-teal-900/50 text-white px-10 py-5 rounded-full font-bold text-xl border-2 border-white/20 transition-all">
-                    <span data-i18n="wa-btn">Open WhatsApp Chat</span>
+                <a href="https://wa.me/989358185552" class="bg-teal-900/40 hover:bg-teal-900/60 text-white px-10 py-5 rounded-full font-bold text-xl border-2 border-white/20 inline-block">
+                    <span data-i18n="wa-btn">WhatsApp Us</span>
                 </a>
             </div>
         </div>
     </section>
 
-    <footer class="py-12 text-center text-slate-400">
-        <p>© 2026 Miz Iraq | Digital Hospitality Solutions.</p>
+    <footer class="py-8 text-center text-slate-400">
+        <p>© 2026 MIZ Iraq | Excellence in Hospitality.</p>
     </footer>
 
     <script>
         const translations = {
             en: {
-                "nav-platform": "The Platform",
-                "nav-benefits": "Benefits",
-                "nav-creative": "Creative Studio",
-                "nav-cta": "Connect with Us",
-                "tag-1": "Restaurants", "tag-2": "Cafés", "tag-3": "Cloud Kitchens", "tag-4": "Juice Bars", "tag-5": "Confectionery",
-                "hero-title": "The Elite Digital Suite for <br><span class='text-teal-700'>Iraqi Hospitality.</span>",
-                "hero-sub": "Miz is an all-in-one ordering platform. We give you a beautiful online menu, handle customer orders for dine-in or delivery, and manage your growth.",
-                "hero-cta": "Get Started",
-                "plat-title": "What is Miz?",
-                "plat-sub": "We turn your physical menu into a high-converting digital storefront.",
-                "p1-t": "Digital Storefront", "p1-b": "A premium online menu for your customers to browse, see high-quality photos, and select variations easily.",
-                "p2-t": "Full Ordering Cycle", "p2-b": "Everything from QR-code ordering at the table to pickup and delivery orders. Direct, fast, and simple.",
-                "p3-t": "Loyalty & Support", "p3-b": "Automated loyalty clubs and local support in Iraq to ensure your business never stops growing.",
-                "ben-title": "Why Top Venues Choose Miz",
-                "ben-sub": "Efficiency is the difference between a busy shop and a profitable one.",
-                "ben-1-t": "Reduce Workload", "ben-1-b": "Detailed menus answer customer questions automatically, reducing staff workload by up to 40%.",
-                "ben-2-t": "Track Passions", "ben-2-b": "Detailed analytics on which products are loved. Follow your customers' passions with real data.",
-                "ben-3-t": "Multi-Language", "ben-3-b": "A localized menu for Iraq—switch instantly between Arabic, Kurdish, and English.",
-                "ben-4-t": "Focus on the Cook", "ben-4-b": "Our platform puts the chef's work first. We sell your products exactly as you designed them.",
-                "cr-badge": "Creative Team On-Site",
-                "cr-title": "We Don't Just Build Tech. <br>We Create Content.",
-                "cr-body": "A digital menu is only as good as its visuals. Our team provides professional on-site photography and AI-generated marketing assets.",
-                "cr-li-1": "Professional Food Photography Team",
-                "cr-li-2": "AI Image Generation for Banners",
-                "cr-li-3": "Graphic Design & Branding Support",
-                "wa-title": "Direct Connection",
-                "wa-sub": "Message our team in Iraq for a personalized walkthrough of the platform.",
-                "wa-btn": "Open WhatsApp Chat",
-                "lang-btn": "العربية"
+                "nav-benefits": "Benefits", "nav-pricing": "Plans", "nav-creative": "Studio", "nav-cta": "Get Started",
+                "tag-1": "Restaurants", "tag-2": "Cafés", "tag-5": "Confectionery",
+                "hero-title": "The Elite Standard of <br><span class='text-teal-700'>Iraqi Hospitality.</span>",
+                "hero-sub": "Upgrade your menu to a high-converting digital storefront. Automate growth and manage your restaurant like a pro.",
+                "hero-cta": "View Plans", "cta-demo": "Request Demo", "hero-visual": "Visual Excellence.",
+                "help-title": "Confused about the plans?", "help-sub": "Ask our consultants to find the perfect configuration for your business.", "help-btn": "Ask a Question",
+                "pr-title": "Hospitality Growth Plans", "billing-monthly": "Monthly", "billing-yearly": "Yearly",
+                "p1-title": "Digital Menu", "p1-desc": "Elevate your storefront with premium features.", "popular": "Most Popular",
+                "p1-f1": "Branded QR Menu & Mobile Store", "p1-f8": "Cart System & Sum Calculation", "p1-f4": "Product Variants (Sizes/Extras)", "p1-f9": "Discounts & Offers Management", "p1-f6": "Multi-Language (AR, EN, KU, FA)",
+                "p2-title": "Online Ordering", "p2-desc": "The operational engine for your kitchen.", "p2-inc": "Digital Menu Features Included",
+                "p2-f8": "POS Ordering & Ticket Printing", "p2-f9": "Detailed Sales History & Reports", "p2-f10": "Sales BI Performance Metrics", "p2-f11": "On-site Food Photography",
+                "p3-title": "Club & Marketing", "p3-desc": "Data-driven marketing and loyalty engine.", "p3-inc": "Ordering Features Included",
+                "p3-f5": "Advanced Passion BI Tracking", "p3-f1": "CRM & Star Tiers Loyalty", "p3-f3": "Automated Missions & Wallets", "p3-f6": "BOM Costing & Materials Management",
+                "cta-select": "Select Plan", "wa-title": "Direct Local Support", "wa-sub": "We handle the photography, the domain, and the menu setup for you.", "wa-btn": "WhatsApp Us", "lang-btn": "العربية"
             },
             ar: {
-                "nav-platform": "المنصة",
-                "nav-benefits": "المميزات",
-                "nav-creative": "استوديو الإبداع",
-                "nav-cta": "تواصل معنا",
-                "tag-1": "مطاعم", "tag-2": "مقاهي", "tag-3": "مطابخ سحابية", "tag-4": "عصائر", "tag-5": "حلويات",
-                "hero-title": "الجناح الرقمي النخبة <br><span class='text-teal-700'>للضيافة العراقية.</span>",
-                "hero-sub": "ميز هي منصة طلبات متكاملة. نقدم لك منيو إلكتروني جميل، وندير طلبات الزبائن داخل المطعم أو التوصيل، ونهتم بنمو عملك.",
-                "hero-cta": "ابدأ الآن",
-                "plat-title": "ما هو ميز؟",
-                "plat-sub": "نحول المنيو الورقي التقليدي إلى واجهة متجر إلكترونی عالية الأداء.",
-                "p1-t": "واجهة متجر رقمية", "p1-b": "منيو إلكتروني متميز لزبائنك لتصفح الأصناف، ومشاهدة صور عالية الجودة، واختيار الإضافات بسهولة.",
-                "p2-t": "دورة طلب متكاملة", "p2-b": "كل شيء من طلبات QR على الطاولة إلى طلبات الاستلام والتوصيل. مباشر، سريع، وبسيط.",
-                "p3-t": "الولاء والدعم", "p3-b": "نوادي ولاء مؤتمتة ودعم محلي في العراق لضمان استمرار نمو عملك دون توقف.",
-                "ben-title": "لماذا تختار نخبة الأماكن منصة ميز",
-                "ben-sub": "الكفاءة هي الفرق بين مطعم مزدحم ومطعم مربح.",
-                "ben-1-t": "تقليل عبء العمل", "ben-1-b": "المنيو التفصيلي يجيب على أسئلة الزبائن تلقائياً، مما يقلل عبء العمل بنسبة تصل إلى 40%.",
-                "ben-2-t": "تتبع شغف الزبائن", "ben-2-b": "تحليلات دقيقة حول المنتجات المفضلة. تتبع اهتمامات زبائنك من خلال بيانات حقيقية.",
-                "ben-3-t": "تعدد اللغات", "ben-3-b": "منيو محلي مخصص للعراق - تنقل فوراً بين العربية والكردية والإنجليزية.",
-                "ben-4-t": "التركيز على الشيف", "ben-4-b": "منصتنا تضع عمل الشيف في المقدمة. نبيع منتجاتك تماماً كما صممتها.",
-                "cr-badge": "الفريق الإبداعي في الموقع",
-                "cr-title": "نحن لا نبني التكنولوجيا فقط. <br>بل نصنع المحتوى.",
-                "cr-body": "المنيو الرقمي يكون جيداً بقدر جودة صوره. يوفر فريقنا تصويراً احترافياً في الموقع وأصولاً تسويقية من إنشاء الذكاء الاصطناعي.",
-                "cr-li-1": "فريق تصوير طعام احترافي",
-                "cr-li-2": "توليد صور بالذكاء الاصطناعي للإعلانات",
-                "cr-li-3": "دعم التصميم الجرافيكي والهوية البصرية",
-                "wa-title": "تواصل مباشر",
-                "wa-sub": "راسل فريقنا في العراق للحصول على عرض توضيحي مخصص للمنصة.",
-                "wa-btn": "افتح دردشة واتساب",
-                "lang-btn": "English"
+                "nav-benefits": "المميزات", "nav-pricing": "الباقات", "nav-creative": "الاستوديو", "nav-cta": "ابدأ الآن",
+                "tag-1": "مطاعم", "tag-2": "مقاهي", "tag-5": "حلويات",
+                "hero-title": "المعيار النخبة <br><span class='text-teal-700'>للضيافة العراقية.</span>",
+                "hero-sub": "قم بترقية منيو مطعمك إلى واجهة متجر رقمية عالية التحويل. أتمت النمو وأدر مطعمك باحترافية.",
+                "hero-cta": "عرض الباقات", "cta-demo": "طلب عرض", "hero-visual": "التميز البصري.",
+                "help-title": "محتار بين الباقات؟", "help-sub": "اسأل مستشارينا للعثور على الإعداد المثالي لعملك.", "help-btn": "اسأل سؤالاً",
+                "pr-title": "باقات نمو الضيافة", "billing-monthly": "شهرياً", "billing-yearly": "سنوياً",
+                "p1-title": "المنيو الرقمي", "p1-desc": "ارتقِ بواجهة متجرك مع ميزات متميزة.", "popular": "الأكثر طلباً",
+                "p1-f1": "منيو QR وواجهة متجر احترافية", "p1-f8": "نظام السلة وحساب المجموع", "p1-f4": "خيارات المنتجات (أحجام/إضافات)", "p1-f9": "إدارة الخصومات والعروض", "p1-f6": "دعم لغات (AR, EN, KU, FA)",
+                "p2-title": "الطلب الإلكتروني", "p2-desc": "المحرك التشغيلي لمطبخك.", "p2-inc": "مميزات المنيو الرقمي متضمنة",
+                "p2-f8": "طلبات POS وطباعة التذاكر", "p2-f9": "سجل المبيعات وتقارير مفصلة", "p2-f10": "ذكاء أعمال لأداء المبيعات", "p2-f11": "تصوير طعام احترافي في الموقع",
+                "p3-title": "النادي والتسويق", "p3-desc": "محرك التسويق والولاء القائم على البيانات.", "p3-inc": "مميزات الطلب متضمنة",
+                "p3-f5": "تتبع شغف الزبائن المتقدم BI", "p3-f1": "إدارة العملاء وولاء النجوم", "p3-f3": "المهمات والمحافظ المؤتمتة", "p3-f6": "حساب تكاليف BOM وإدارة المواد",
+                "cta-select": "اختر الباقة", "wa-title": "دعم محلي مباشر", "wa-sub": "نحن نتولى التصوير والنطاق وإعداد المنيو بدلاً منك.", "wa-btn": "راسلنا واتساب", "lang-btn": "English"
             }
         };
 
         let currentLang = 'en';
-
         function toggleLanguage() {
             currentLang = currentLang === 'en' ? 'ar' : 'en';
             const elements = document.querySelectorAll('[data-i18n]');
-            
             elements.forEach(el => el.classList.add('fade-out'));
-            
             setTimeout(() => {
                 document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
                 document.getElementById('lang-btn').innerText = translations[currentLang]['lang-btn'];
-                
                 elements.forEach(el => {
                     const key = el.getAttribute('data-i18n');
-                    if (translations[currentLang][key]) {
-                        el.innerHTML = translations[currentLang][key];
-                    }
+                    if (translations[currentLang][key]) el.innerHTML = translations[currentLang][key];
                     el.classList.remove('fade-out');
                 });
-
                 document.body.style.fontFamily = currentLang === 'ar' ? "'Almarai', sans-serif" : "'Quicksand', sans-serif";
+                updatePrices();
             }, 200);
+        }
+
+        const pricingData = {
+            monthly: { p1: "49", p2: "129", p3: "249", period: "/mo" },
+            yearly: { p1: "490", p2: "1290", p3: "2490", period: "/yr" }
+        };
+
+        function updatePrices() {
+            const isYearly = document.getElementById('pricingToggle').checked;
+            const data = isYearly ? pricingData.yearly : pricingData.monthly;
+            const periodText = currentLang === 'ar' ? (isYearly ? "/سنة" : "/شهر") : data.period;
+            document.getElementById('p1-price').innerText = data.p1;
+            document.getElementById('p2-price').innerText = data.p2;
+            document.getElementById('p3-price').innerText = data.p3;
+            document.getElementById('p1-period').innerText = periodText;
+            document.getElementById('p2-period').innerText = periodText;
+            document.getElementById('p3-period').innerText = periodText;
         }
     </script>
 </body>
